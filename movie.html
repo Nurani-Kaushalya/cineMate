@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Details - NMCinema</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="movie-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">NM<span>Cinema</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="movie.html" class="active">Movies</a></li>
+            <li><a href="series.html">Series</a></li>
+            <li><a href="mylist.html">My List</a></li>
+            <li><a href="home.html" style="color: #d4af37;">← Back</a></li>
+        </ul>
+        <div class="search-box">
+            <input type="text" placeholder="Search movies...">
+        </div>
+    </nav>
+
+    <div class="movie-container">
+        <header class="movie-header" style="background-image: linear-gradient(to right, #000 30%, transparent), url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1500&q=80');">
+            <div class="header-content">
+                <div class="poster-box">
+                    <img src="https://via.placeholder.com/300x450" alt="Poster" class="poster-img">
+                </div>
+                <div class="text-box">
+                    <h1 class="movie-title">Movie Title Here</h1>
+                    <div class="stats">
+                        <span class="rating">⭐ 8.9</span>
+                        <span class="year">2026</span>
+                        <span class="duration">2h 30m</span>
+                    </div>
+                    <p class="description">
+                        This is a brief summary of the movie. Describe the plot, the main characters, and the setting here to give viewers an idea of what to expect.
+                    </p>
+                    <div class="action-buttons">
+                        <button class="btn-play" onclick="playTrailer()">Watch Trailer</button>
+                        <button class="btn-list">+ My List</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="more-details">
+            <div class="detail-column">
+                <h3>Director</h3>
+                <p>John Doe</p>
+            </div>
+            <div class="detail-column">
+                <h3>Cast</h3>
+                <p>Actor A, Actor B, Actor C</p>
+            </div>
+            <div class="detail-column">
+                <h3>Genre</h3>
+                <p>Action, Adventure, Sci-Fi</p>
+            </div>
+        </section>
+    </div>
+
+    <div id="videoModal" class="video-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeVideo()">&times; Close</span>
+            <iframe id="trailerFrame" width="100%" height="450" src="" frameborder="0" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <script>
+        function playTrailer() {
+            const modal = document.getElementById('videoModal');
+            const frame = document.getElementById('trailerFrame');
+            frame.src = "https://www.youtube.com/embed/zSWdZVtXT7E?autoplay=1";
+            modal.style.display = "flex";
+        }
+        function closeVideo() {
+            const modal = document.getElementById('videoModal');
+            const frame = document.getElementById('trailerFrame');
+            frame.src = "";
+            modal.style.display = "none";
+        }
+    </script>
+
+</body>
+</html>
